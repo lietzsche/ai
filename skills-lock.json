@@ -7,6 +7,13 @@
       "skillPath": "skills/deep-research/SKILL.md",
       "computedHash": "88db483ff93c88cba4040262aad69aec8a96e091bd94467e6cfa4d8a72c6d273"
     },
+    "git-guardrails-claude-code": {
+      "source": "mattpocock/skills",
+      "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "sourceType": "github",
+      "skillPath": "skills/misc/git-guardrails-claude-code/SKILL.md",
+      "computedHash": "7aa92e9d469c6cd0b24ed8accb2e4be681c44c1524d71604c06b4055b7b56482"
+    },
     "handoff": {
       "source": "mattpocock/skills",
       "sourceType": "github",

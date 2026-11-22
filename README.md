@@ -33,6 +33,7 @@ Ubuntu·Debian 등 APT 기반 WSL에서 현재 설정된 저장소의 `wslu` 패
 | [deep-research](.agents/skills/deep-research/SKILL.md) | [samber/cc-skills](https://github.com/samber/cc-skills) | MIT |
 | [docfig](.agents/skills/docfig/SKILL.md) | 자체 작성 (git `13b0dfd` 복원) | - |
 | [find-skills](.agents/skills/find-skills/SKILL.md) | [vercel-labs/skills](https://github.com/vercel-labs/skills) | MIT |
+| [git-guardrails-claude-code](.agents/skills/git-guardrails-claude-code/SKILL.md) | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT |
 | [handoff](.agents/skills/handoff/SKILL.md) | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT |
 | [skill-review](.agents/skills/skill-review/SKILL.md) | [sanyuan0704/sanyuan-skills](https://github.com/sanyuan0704/sanyuan-skills) | MIT |
 | [technical-writing](.agents/skills/technical-writing/SKILL.md) | [backnotprop/pstack](https://github.com/backnotprop/pstack) | MIT |
@@ -73,3 +74,7 @@ Claude Code에서는 `/skill-review <스킬경로>`, Codex에서는 `$skill-revi
 ### 기술 문서 구조·문장 정리: technical-writing
 
 Claude Code에서는 `/technical-writing`, Codex에서는 `$technical-writing` 또는 `/skills`로 명시 호출해 기술 문서의 구조와 문장을 다듬습니다. Diátaxis 4분류(튜토리얼·해결 안내·레퍼런스·원리 설명), Google 개발자 문서 스타일(제목 위계·조건 선행), STE(주의·경고 선행, 한 문장 한 지시), 모호성 없는 구문·개수 검증의 4계층 기준을 적용합니다. 원본 프런트매터에 `disable-model-invocation: true`가 지정되어 있어 일반 대화에서 자동 실행되지 않고 직접 호출할 때만 작동합니다. 이 저장소의 `docs/cli-guide.html` 개편에 직접 적용했으며, 실제 클라이언트의 슬래시 명령 호출은 아직 검증하지 않았습니다.
+
+### Git 안전장치 훅 설정: git-guardrails-claude-code
+
+Claude Code에서는 `/git-guardrails-claude-code`, Codex에서는 `$git-guardrails-claude-code` 또는 `/skills`로 호출해 `PreToolUse` 훅 스크립트(`block-dangerous-git.sh`)와 `.claude/settings.json` 설정을 안내받습니다. 기본 스크립트에는 `git push` 전체가 차단 패턴으로 포함되어 있으므로, 일반 푸시를 허용하는 저장소에서는 강제 푸시(`--force`, `-f`)만 남기도록 조정해 사용하는 것이 좋습니다. 실제 훅 자동 차단과 클라이언트 슬래시 호출은 아직 검증하지 않았습니다.
