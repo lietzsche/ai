@@ -33,7 +33,7 @@
     //           "supportsReasoningEffort": ["low", "high", "max"]
     //         }
     //       ],
-    //       "settings": { "deepseek-flash": { "reasoningEffort": "high" } }
+    //       "settings": { "deepseek-flash": { "reasoningEffort": "max" } }
     //     }
     //   ]
     //   reasoningEffort(생각 단계): low(빠름) / high(API 기본값) / max(가장 깊게, 느리고 토큰을 많이 씀)
