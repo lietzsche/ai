@@ -11,7 +11,33 @@
     //   "chat.agentHost.openOnWebAndMobile.enabled": true  // Continue on Web/Mobile 메뉴 표시
     //   리로드 직후 모델 칸이 안 보이면 1분쯤 기다렸다가 새 Copilot 채팅을 연다.
     //
-    // [DeepSeek 생각 단계] chatLanguageModels.json의 reasoningEffort: low(빠름) / high(API 기본값) / max(가장 깊게)
+    // [DeepSeek 등록] Ctrl+Shift+P → "Chat: Manage Language Models" → Add Models → Custom Endpoint
+    //   이름과 API 키를 입력하면 사용자 프로필의 chatLanguageModels.json이 열린다. 거기에 아래처럼 적는다.
+    //   apiKey 줄은 VS Code가 만든 "${input:...}" 참조를 그대로 두고, 실제 키로 바꾸지 않는다.
+    //   [
+    //     {
+    //       "name": "Deepseek",
+    //       "vendor": "customendpoint",
+    //       "apiKey": "<VS Code가 자동으로 넣은 값 유지>",
+    //       "apiType": "chat-completions",
+    //       "models": [
+    //         {
+    //           "id": "deepseek-flash",
+    //           "name": "DeepSeek Flash",
+    //           "url": "https://api.deepseek.com/chat/completions",
+    //           "toolCalling": true,
+    //           "vision": true,
+    //           "thinking": true,
+    //           "contextWindow": 1000000,
+    //           "maxOutputTokens": 64000,
+    //           "supportsReasoningEffort": ["low", "high", "max"]
+    //         }
+    //       ],
+    //       "settings": { "deepseek-flash": { "reasoningEffort": "high" } }
+    //     }
+    //   ]
+    //   reasoningEffort(생각 단계): low(빠름) / high(API 기본값) / max(가장 깊게, 느리고 토큰을 많이 씀)
+    //   등록한 모델이 안 보이면 모델 선택 창의 돋보기에서 deepseek을 검색한다.
     //
     // [폰으로 빼기] Copilot 세션의 마지막 답변 아래 폰 아이콘(Continue on Mobile) → Share → QR 코드 스캔
     //   PC와 VS Code는 켜 두고, 폰의 GitHub 앱은 같은 GitHub 계정으로 로그인한다.
