@@ -1,0 +1,26 @@
+{
+    // ── Copilot 채팅 가이드: DeepSeek 연결 · 폰에서 이어 하기 (VS Code 1.151 기준, 실험 기능 포함) ──
+    // 아래 chat.* 설정은 이 파일이 아니라 "사용자 설정"에 넣는다(Ctrl+, 로 검색). API 키는 저장소에 적지 않는다.
+    //
+    // [세션 종류]
+    //   Local   : 직접 추가한 모델(DeepSeek 등)을 바로 쓸 수 있다. 폰으로는 뺄 수 없다.
+    //   Copilot : 폰으로 뺄 수 있다. 직접 추가한 모델을 쓰려면 byokModels 설정이 필요하다.
+    //
+    // [사용자 설정]
+    //   "chat.agentHost.byokModels.enabled": true          // Copilot 세션에서 직접 추가한 모델 사용
+    //   "chat.agentHost.openOnWebAndMobile.enabled": true  // Continue on Web/Mobile 메뉴 표시
+    //   리로드 직후 모델 칸이 안 보이면 1분쯤 기다렸다가 새 Copilot 채팅을 연다.
+    //
+    // [DeepSeek 생각 단계] chatLanguageModels.json의 reasoningEffort: low(빠름) / high(API 기본값) / max(가장 깊게)
+    //
+    // [폰으로 빼기] Copilot 세션의 마지막 답변 아래 폰 아이콘(Continue on Mobile) → Share → QR 코드 스캔
+    //   PC와 VS Code는 켜 두고, 폰의 GitHub 앱은 같은 GitHub 계정으로 로그인한다.
+    //   폰에서 DeepSeek까지 되는지는 확인하지 못했다.
+    //
+    // [공유 끄기] Ctrl+Shift+P → "Remote Connections: Allow Remote Connections"를 한 번 실행
+    //   켜고 끄는 스위치라서 두 번 실행하면 다시 켜진다. 돌고 있던 작업은 멈추지 않는다.
+    //   안 꺼지면 사용자 설정의 chat.agentHost.githubEnvironments.enabled 를 해제한다.
+    //
+    // 문서: https://code.visualstudio.com/docs/agents/run/remote-agent-sessions
+    // ─────────────────────────────────────────────────────────────
+}
